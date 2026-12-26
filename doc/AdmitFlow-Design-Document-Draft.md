@@ -1,22 +1,18 @@
-# AdmitFlow Phase 1 – Design Document Draft
-
-**Project:** AdmitFlow Phase 1: Applications, Eligibility and Allotment
-
-> This is an initial design proposal based on the Week 1 task instructions and the project title visible in LogicVeda. Confirm the detailed requirements in the project Brief before treating the proposed entities, rules, or workflows as final.
-
-# AdmitFlow Phase 1 – Design Document Draft
+# AdmitFlow Phase 1 – Design Document
 
 **Project:** Applications, Eligibility and Allotment  
-**Status:** Draft – Pending Client Approval
+**Status:** Draft – Pending Client Approval  
+**Submission Date:** 28 December 2026  
+**Client Contact:** Dr. Nidhi Agrawal, Admissions In-charge  
+**Prepared By:** AdmitFlow Development Team
 
 ## 1. Data Model
 
 **Owner: Gitanjali**
 
-Responsible for identifying data entities, attributes, primary keys, foreign keys, relationships, constraints, and preparing the Entity Relationship (ER) diagram.
+Responsible for designing the database structure, identifying entities, attributes, primary keys, foreign keys, relationships, constraints, and preparing the Entity Relationship (ER) diagram.
 
-**Initial entities to review against the Brief:**
-
+### Proposed Entities
 - Applicant
 - Application
 - Programme
@@ -26,86 +22,162 @@ Responsible for identifying data entities, attributes, primary keys, foreign key
 - User
 - Role
 
-**Initial relationship ideas:**
+### Proposed Relationships
+- An applicant can submit applications according to client policy.
+- Each application is associated with an applicant and programme.
+- Applications are evaluated against the approved eligibility criteria.
+- Eligible applications may proceed to the allotment process.
+- Allotment records are linked to the corresponding applications and programmes.
 
-- An applicant may submit one or more applications, subject to client policy.
-- An application may be evaluated against one or more eligibility criteria.
-- An eligible application may be considered for allotment.
-- An allotment record should be linked to the relevant application and programme, as confirmed by the Brief.
-
-The exact attributes, cardinalities, keys, and constraints must be confirmed from the client requirements.
+The final attributes, relationships, cardinalities, and constraints will be confirmed against the official client requirements.
 
 ## 2. Business Rules
 
 **Owner: Palash**
 
-Responsible for documenting and implementing the rules governing application submission, validation, eligibility checking, and application status changes.
+Responsible for defining application submission, validation, eligibility evaluation, and application status rules.
 
-**Initial rules to confirm:**
-
-- All required application fields must be provided.
-- Applications must be validated before eligibility is evaluated.
-- Eligibility decisions must follow the criteria approved by the client.
-- Application status changes must follow an agreed workflow.
-- Duplicate submissions and corrections must be handled according to client policy.
-- Application status changes should be recorded with timestamps and responsible users, where audit tracking is required.
+### Proposed Rules
+- All mandatory application fields must be completed.
+- Application data must be validated before eligibility evaluation.
+- Eligibility decisions must follow client-approved criteria.
+- Application status changes must follow the approved workflow.
+- Duplicate applications and corrections must follow client policy.
+- Important status changes should maintain timestamps and audit information.
 
 ## 3. Allotment Approach
 
-**Owner: Palash**
+**Owner: Preetesh**
 
-Responsible for documenting the allotment workflow, allocation inputs, validation, and recording of allotment outcomes.
+Responsible for defining the allotment workflow, allocation conditions, capacity validation, and recording allotment outcomes.
 
-**Proposed high-level workflow:**
+### Proposed Workflow
+1. Identify applications that have passed eligibility checks.
+2. Apply approved allotment criteria and priorities.
+3. Check available seats or programme capacity.
+4. Prevent allocation beyond approved capacity.
+5. Record allotment decisions and their status.
+6. Make allotment results available to authorized users.
 
-1. Identify applications that have passed the required eligibility checks.
-2. Apply the client-approved allotment criteria and priorities.
-3. Validate available seats or capacity, where applicable.
-4. Prevent allocation beyond the approved available capacity.
-5. Record the allotment decision and its status.
-6. Make the outcome available to authorized users.
-
-The ranking, tie-breaking, seat limits, and offer/acceptance process must be confirmed from the Brief. No allocation criteria are assumed at this stage.
+Ranking, tie-breaking, seat limits, and offer acceptance rules will be finalized after client confirmation.
 
 ## 4. Security Approach
 
 **Owner: Kavya**
 
-Responsible for documenting authentication, authorization, role permissions, and protection of applicant information.
+Responsible for authentication, authorization, role management, and protection of applicant information.
 
-**Initial security considerations:**
-
-- Require authenticated access for protected operations.
-- Apply role-based permissions for applicants, reviewers, and administrators, if these roles are confirmed.
-- Restrict applicants to accessing their own application information.
-- Restrict reviewers to applications permitted by their assigned responsibilities.
+### Security Measures
+- Require authentication for protected operations.
+- Apply role-based access control.
+- Restrict applicants to their own application information.
+- Limit reviewer access according to assigned permissions.
 - Validate inputs on the backend.
-- Store passwords using a secure password-hashing mechanism if password-based authentication is used.
-- Protect API endpoints and avoid exposing sensitive information in logs or responses.
-- Ensure applicant documents are accessible only to authorized users.
+- Use secure password hashing if password-based authentication is implemented.
+- Protect API endpoints and sensitive applicant documents.
+- Avoid exposing confidential information in application logs or responses.
 
-## 5. System Design & Integration
+## 5. System Design and Integration
+
+**Owner: Gitanjali**
+
+Responsible for coordinating database design and supporting integration across the frontend, backend, and database modules.
+
+### Proposed Technology Stack
+- **Frontend:** React, TypeScript and Vite
+- **Backend:** Java 21 and Spring Boot
+- **Database:** PostgreSQL
+
+### Proposed Architecture
+
+React Frontend → Spring Boot REST APIs → PostgreSQL Database
+
+### Integration Responsibilities
+- Define API request and response structures.
+- Coordinate frontend and backend communication.
+- Maintain consistent data formats.
+- Coordinate database and API integration.
+- Support integration testing.
+
+Final API contracts and database changes will be confirmed after requirements review.
+
+## 6. Client File Loading Approach
 
 **Owner: Preetesh**
 
-Responsible for coordinating the overall architecture, API contracts, and integration of the frontend, backend, and database modules.
+Responsible for designing the process of receiving, validating, importing, and storing client-provided application data.
 
-**Integration responsibilities:**
+### Proposed Workflow
+1. Receive the client-provided file through an approved channel.
+2. Validate file format, structure, and required columns.
+3. Check mandatory fields and data formats.
+4. Identify missing, invalid, and duplicate records.
+5. Generate a validation report containing accepted and rejected records.
+6. Import valid records into the database after approval.
+7. Maintain import logs and error details for review.
 
-- Define API request and response structures.
-- Coordinate communication between frontend and backend.
-- Ensure consistent data exchange between modules.
-- Coordinate integration testing.
-- Maintain agreement on API contracts and database changes.
+The accepted file format, field mapping, and import rules will be confirmed with the client.
 
-API endpoints and integration details will be finalized after reviewing the client requirements and data model.
+## 7. Measurable Targets – Section 10
 
----
+**Owner: Palash**
 
-## Document Approval
+Responsible for identifying and documenting measurable success criteria from Section 10 of the official client requirements.
 
-**Prepared by:** AdmitFlow Development Team
+### Proposed Measurement Areas
 
-**Review status:** Pending Client Approval
+| Area | Measurement |
+|---|---|
+| File loading | Successful and rejected record counts |
+| Data validation | Invalid and incomplete record counts |
+| Duplicate detection | Duplicate records identified |
+| Eligibility | Applications evaluated successfully |
+| Allotment | Allocations within approved capacity |
+| Security | Unauthorized access attempts blocked |
 
-**Next action:** Review the proposed design against the official project Brief, incorporate client feedback, and finalize the design before implementation.
+Final target values and acceptance thresholds will be taken from the official Section 10 requirements and confirmed with the client.
+
+## 8. Risk Assessment
+
+**Owner: Kavya**
+
+Responsible for identifying project risks and proposing mitigation measures.
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Incomplete applicant data | Incorrect application processing | Mandatory field validation |
+| Unsupported file format | Import failure | File format verification |
+| Duplicate applications | Incorrect records | Client-approved duplicate checks |
+| Incorrect eligibility rules | Wrong eligibility decisions | Verify approved criteria |
+| Seat over-allocation | Invalid allotment | Capacity validation |
+| Unauthorized access | Data exposure | Authentication and role-based access |
+| File import errors | Missing or incorrect records | Validation reports and error logs |
+
+## 9. Requirements Review and Client Clarifications
+
+**Owner: All Team Members**
+
+Each team member will review the relevant client requirements and previous application forms.
+
+The team will:
+- Identify unclear or incomplete requirements.
+- Review previous application forms.
+- Identify required fields and validation conditions.
+- Prepare one consolidated list of questions.
+- Submit the questions to the client for clarification.
+
+## 10. Approval and Next Steps
+
+**Prepared By:** AdmitFlow Development Team  
+**Client:** Dr. Nidhi Agrawal  
+**Status:** Pending Client Approval  
+**Submission Deadline:** 28 December 2026
+
+### Next Steps
+1. Review the document against the official client Brief.
+2. Confirm the client file-loading requirements.
+3. Finalize measurable targets from Section 10.
+4. Review the risk assessment.
+5. Submit the design document with a short summary and repository link.
+6. Wait for client approval before proceeding beyond the first development slice.
+
