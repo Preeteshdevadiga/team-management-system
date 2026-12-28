@@ -2,6 +2,7 @@ package com.team.backend.controller;
 
 import com.team.backend.entity.Institution;
 import com.team.backend.service.InstitutionService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,26 +19,22 @@ public class InstitutionController {
         this.institutionService = institutionService;
     }
 
-    // Create a new institution
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Institution createInstitution(@RequestBody Institution institution) {
+    public Institution createInstitution(@Valid @RequestBody Institution institution) {
         return institutionService.createInstitution(institution);
     }
 
-    // Get all institutions
     @GetMapping
     public List<Institution> getAllInstitutions() {
         return institutionService.getAllInstitutions();
     }
 
-    // Get institution by ID
     @GetMapping("/{id}")
     public Institution getInstitutionById(@PathVariable Long id) {
         return institutionService.getInstitutionById(id);
     }
 
-    // Get institution by code
     @GetMapping("/code/{code}")
     public Institution getInstitutionByCode(@PathVariable String code) {
         return institutionService.getInstitutionByCode(code);

@@ -2,7 +2,9 @@ package com.team.backend.service;
 
 import com.team.backend.entity.Institution;
 import com.team.backend.repository.InstitutionRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -15,30 +17,24 @@ public class InstitutionService {
         this.institutionRepository = institutionRepository;
     }
 
-    // Create a new institution
     public Institution createInstitution(Institution institution) {
-
         if (institutionRepository.existsByCode(institution.getCode())) {
-            throw new RuntimeException("Institution code already exists");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Institution code already exists");
         }
-
         return institutionRepository.save(institution);
     }
 
-    // Get all institutions
     public List<Institution> getAllInstitutions() {
         return institutionRepository.findAll();
     }
 
-    // Get institution by ID
     public Institution getInstitutionById(Long id) {
         return institutionRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Institution not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Institution not found"));
     }
 
-    // Get institution by code
     public Institution getInstitutionByCode(String code) {
         return institutionRepository.findByCode(code)
-                .orElseThrow(() -> new RuntimeException("Institution not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Institution not found"));
     }
 }
