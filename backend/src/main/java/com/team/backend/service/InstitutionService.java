@@ -18,6 +18,7 @@ public class InstitutionService {
     }
 
     public Institution createInstitution(Institution institution) {
+                institution.setId(null);
         if (institutionRepository.existsByCode(institution.getCode())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Institution code already exists");
         }
