@@ -195,64 +195,83 @@ Every target has an exact numerical value. Targets marked with * are proposed by
 8. Which days are considered working days?
 9. Please share the admission letter and merit list formats.
 
-## 8. Decision Log
+# 8. Decision Log
 
-8. Decision Log
-8.1 Confirmed by the Client on 28 December 2026
-No.	Decision
-D1	Eligibility is checked first. Admission is recorded only after the final eligibility check passes.
-D2	PCMB applicants count as both Biology and Mathematics eligible.
-D3	The admission return contains Name, DOB, Category, Stream, Class 12 Percentage, English Marks and Date of Admission.
-D4	15% of seats are open to all-India applicants, and the remaining 85% are reserved for MP domicile applicants.
-8.2 Design and Business Assumptions
-These assumptions will remain provisional until the client confirms or changes them.
-No.	Assumption	Related Question
-A1	The 15% and 85% seat split applies separately to B.Pharm and D.Pharm.	
-A2	MP domicile applicants can also compete for All-India seats on merit.	Q5
-A3	Empty seats stay vacant until the college decides; they do not move automatically between pools.	Q6
-A4	Category seats are counted inside the 15% and 85% seat pools.	Q4
-A5	For PCMB applicants, the higher of the PCB and PCM percentages is used.	
-A6	OBC and EWS applicants need 45%, the same as the general minimum.	Q4
-A7	Merit ties are decided by Class 12 marks, then older applicant, then application number.	
-A8	Dates in last year's file are read as day before month.	
-A9	Blank marks or English results are treated as not verified, and applicants cannot be admitted until they are checked.	Q2
-A10	Last year's Admitted records are retained only as historical records.	
-A11	The proposed merit and tie-breaking rules are acceptable until the client provides changes.	
-A12	The system should support 400 applicants accessing results during the first hour.	Section 5
-A13	At least 95% of status requests should complete in under 2 seconds under the proposed load.	Section 5
-A14	Zero errors are expected during the first-hour load test.	Section 5
-A15	A minimum viewport width of 360 px is sufficient for the mobile usability target.	Section 5
-A16	The maximum permitted upload size is 2 MB, and files above this limit must be rejected.	Section 5
-A17	All stored passwords will use BCrypt hashing, with zero plain-text passwords.	Section 5
-A18	Cross-institution access tests must return 404 in 100% of test cases.	Section 5
-A19	One successful backup restoration within 30 minutes is an acceptable backup target.	Section 5
-A20	The numerical performance and backup targets marked with * are proposed by the team and require client agreement.	Section 5
-8.3 Council Excel Approval Return – Effort and Scope
-The following entry records the development team's approved baseline effort estimate. It does not constitute client approval to begin development.
-No.	Item	Decision / Record
-D5	Scope adjustment	Non-essential reporting and dashboard enhancements will be deferred to make room for the council Excel approval return feature, subject to client approval of the change.
-D6	Team-approved baseline effort	5 developer-days for the Excel approval return feature, replacing the earlier provisional estimate of 4–6 developer-days. This is the development team's approved baseline estimate, not the client's approval of the feature.
-D7	Estimate condition	The 5 developer-day estimate is based on the seven agreed admission return fields and is conditional on receiving the official council Excel template by 31 December 2026.
-D8	Work included	Review of the received template and mapping of the seven fields; Excel export development; validation of missing or incorrect data; and testing of the field mapping, export and validation.
-D9	Additional template requirements	If the template contains requirements beyond the seven agreed fields, the 5-day estimate will not automatically apply. The team will assess the additional scope and provide the client with an updated effort estimate and schedule for approval before undertaking the additional work.
-D10	Template receipt date	The official council Excel template is requested by 31 December 2026.
-Estimate basis and limitation: The 5 developer-days are a team-approved baseline for the scope described above. The official council template has not yet been received or reviewed. Any requirements in the template that go beyond the seven agreed admission fields require a separate impact assessment and client approval. The estimate does not by itself authorize development.
-8.4 Approval Status
-The document has been revised according to the client's latest feedback.
-- The eligibility-before-admission sequence is confirmed.
-- PCMB treatment and all seven admission return fields are confirmed.
-- The 15% All-India and 85% MP domicile seat split is explicitly stated.
-- The measurable targets and their underlying assumptions are documented.
-- The team's baseline estimate for the Excel approval return is recorded as 5 developer-days, subject to the conditions in Section 8.3.
+## 8.1 Confirmed by the Client on 28 December 2026
+
+| No. | Decision |
+|---|---|
+| D1 | Eligibility must be checked before admission. Admission can be recorded only after the final eligibility check passes. |
+| D2 | PCMB applicants count as both Biology and Mathematics eligible. |
+| D3 | The admission return must contain seven fields: Name, DOB, Category, Stream, Class 12 Percentage, English Marks and Date of Admission. |
+| D4 | 15% of seats are open to All-India applicants, and the remaining 85% are reserved for MP domicile applicants. |
+
+## 8.2 Design and Business Assumptions
+
+These assumptions remain provisional until the client confirms or changes them.
+
+| No. | Assumption | Related Question |
+|---|---|---|
+| A1 | The 15% and 85% seat split applies separately to B.Pharm and D.Pharm. | |
+| A2 | MP domicile applicants can also compete for All-India seats on merit. | Q5 |
+| A3 | Empty seats remain vacant until the college decides; they do not automatically move between pools. | Q6 |
+| A4 | Category seats are counted within the 15% and 85% seat pools. | Q4 |
+| A5 | For PCMB applicants, the higher of the PCB and PCM percentages is used. | |
+| A6 | OBC and EWS applicants require 45%, the same as the general minimum. | Q4 |
+| A7 | Merit ties are decided by Class 12 marks, then older applicant, then application number. | |
+| A8 | Dates in last year's file are interpreted as day before month. | |
+| A9 | Blank marks or English results are treated as not verified. Applicants cannot be admitted until they are checked. | Q2 |
+| A10 | Last year's admitted records are retained only as historical records. | |
+| A11 | The proposed merit and tie-breaking rules are acceptable until the client provides changes. | |
+| A12 | The system should support 400 applicants accessing results during the first hour. | Section 5 |
+| A13 | At least 95% of status requests should complete in under 2 seconds under the proposed load. | Section 5 |
+| A14 | Zero errors are expected during the first-hour load test. | Section 5 |
+| A15 | A minimum viewport width of 360 px is sufficient for the mobile usability target. | Section 5 |
+| A16 | The maximum permitted upload size is 2 MB. Files above this limit must be rejected. | Section 5 |
+| A17 | All stored passwords will use BCrypt hashing, with zero plain-text passwords. | Section 5 |
+| A18 | Cross-institution access tests must return 404 in 100% of test cases. | Section 5 |
+| A19 | One successful backup restoration within 30 minutes is an acceptable backup target. | Section 5 |
+| A20 | The numerical performance and backup targets marked with * are proposed by the team and require client agreement. | Section 5 |
+
+## 8.3 Council Excel Approval Return – Effort and Scope
+
+The following entries record the development team's approved baseline estimate and the related scope adjustment. Client approval of the change request remains pending.
+
+| No. | Item | Decision / Record |
+|---|---|---|
+| D5 | Approved baseline effort | The development team has approved a baseline estimate of **5 developer-days** for the council Excel approval return covering the seven agreed admission fields. |
+| D6 | Estimate condition | The 5 developer-day estimate is conditional on receiving the official council Excel template by **31 December 2026**. The template has not yet been received or reviewed. |
+| D7 | Scope adjustment | Non-essential reporting and dashboard enhancements will be deferred to make room for the council Excel approval return feature. |
+| D8 | Work included | Review of the received template and mapping of the seven agreed fields; Excel export development; validation of missing or incorrect data; and testing of field mapping, export and validation. |
+| D9 | Additional template requirements | If the template contains requirements beyond the seven agreed fields, the 5-day estimate will not automatically apply. The team will assess the additional effort and schedule and seek client approval before undertaking extra work. |
+| D10 | Template receipt date | The official council Excel template is requested by 31 December 2026. |
+
+**Estimate basis and limitation:** The 5 developer-days are the development team's approved baseline estimate for the seven agreed admission fields, conditional on receiving the official council Excel template by 31 December 2026. Any additional requirements identified during template review will require a separate impact assessment and client approval.
+
+The deferral of non-essential reporting and dashboard enhancements is recorded as the related scope adjustment. These internal decisions do not constitute client approval or authorize development.
+
+## 8.4 Approval Status
+
+The design document has been updated to address the client's latest feedback.
+
+- Eligibility must be verified before admission is recorded.
+- PCMB applicants count as both Biology and Mathematics eligible.
+- All seven admission return fields are documented.
+- The 15% All-India and 85% MP domicile seat split is documented.
+- Measurable performance, security and backup targets are documented.
+- The development team's approved baseline estimate of 5 developer-days is recorded with the 31 December 2026 template receipt condition.
+- Deferral of non-essential reporting and dashboard enhancements is recorded.
+- Additional template requirements will require an impact assessment and client approval.
 - Outstanding questions remain listed for client clarification.
-Excel Approval Return Change: Awaiting client approval
 
-Client Approval: Pending
+**Excel Approval Return Change:** Awaiting client approval
 
-Client Comments: __________________________
+**Client Approval:** Pending
 
-Approved By: __________________________
+**Client Comments:** ______________________________
 
-Approval Date: __________________________
+**Approved By:** ______________________________
 
-Development restriction: Do not begin the Excel approval return feature until the client approves the change. Continue only with the first slice until the client confirms approval for further development
+**Approval Date:** ______________________________
+
+**Development Restriction:** Do not begin development of the Excel approval return feature until the client approves the change request. Continue only with the first agreed development slice until the client confirms approval for further development.
